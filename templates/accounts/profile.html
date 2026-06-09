@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+
+```
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4f4f4;
+    }
+
+    .container{
+        width:600px;
+        margin:50px auto;
+        background:white;
+        padding:30px;
+        border-radius:10px;
+        box-shadow:0 0 10px rgba(0,0,0,.1);
+    }
+
+    h2{
+        text-align:center;
+    }
+
+    .item{
+        margin:12px 0;
+        padding:10px;
+        border-bottom:1px solid #ddd;
+    }
+
+    .label{
+        font-weight:bold;
+    }
+
+    .btn{
+        display:inline-block;
+        padding:10px 15px;
+        background:#007bff;
+        color:white;
+        text-decoration:none;
+        border-radius:5px;
+    }
+
+    .logout{
+        background:red;
+    }
+</style>
+
+
+</head>
+<body>
+
+<div class="container">
+    <h2>User Profile</h2>
+
+
+<div class="item">
+    <span class="label">ID:</span>
+    {{ request.user.id }}
+</div>
+
+<div class="item">
+    <span class="label">Username:</span>
+    {{ request.user.username }}
+</div>
+
+<div class="item">
+    <span class="label">First Name:</span>
+    {{ request.user.first_name }}
+</div>
+
+<div class="item">
+    <span class="label">Last Name:</span>
+    {{ request.user.last_name }}
+</div>
+
+<div class="item">
+    <span class="label">Email:</span>
+    {{ request.user.email }}
+</div>
+
+<div class="item">
+    <span class="label">Phone Number:</span>
+    {{ request.user.phone_number }}
+</div>
+
+
+<br>
+
+<a href="{% url 'home' %}" class="btn">
+    Home
+</a>
+
+<a href="{% url 'change-pass' %}" class="btn">
+    Parolni yangilash
+</a>
+
+<a href="{% url 'logout' %}" class="btn logout">
+    Logout
+</a>
+
+
+</div>
+
+</body>
+</html>
